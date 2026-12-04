@@ -22,6 +22,7 @@
 | 02 | Assistentes de IA vs. codificação manual | 20 | [`lab02/`](lab02/README.md) |
 | 03 | Mineração de métricas DORA | 20 | [`lab03/`](lab03/README.md) |
 | 04 | Testes de hipótese: cenário, simulação e visualização | 20 | [`lab04/`](lab04/README.md) |
+| 05 | Pentest no VocabKids: OWASP ZAP × Nuclei | 20 | [`lab05/`](lab05/README.md) |
 
 Cada laboratório é autocontido: enunciado, scripts (`src/`), dados coletados (`data/`) e relatório
 (`relatorio/`) ficam dentro da pasta do lab.
@@ -37,7 +38,7 @@ README.md              este arquivo
 requirements.txt       dependências de todos os labs
 kanban/                board do grupo: script de snapshot e a série de CSVs por sprint
 lab01/                 Lab01 — enunciado, src/ e data/
-lab02/ a lab04/        demais laboratórios, no mesmo padrão
+lab02/ a lab05/        demais laboratórios, no mesmo padrão
 ```
 
 ## Links do grupo
@@ -48,6 +49,7 @@ lab02/ a lab04/        demais laboratórios, no mesmo padrão
   - Lab02: https://github.com/users/RafaelMouraG/projects/7
   - Lab03: https://github.com/users/RafaelMouraG/projects/10
   - Lab04: https://github.com/users/RafaelMouraG/projects/12
+  - Lab05: https://github.com/users/RafaelMouraG/projects/14
 
 ## Convenção de commits
 

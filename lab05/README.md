@@ -6,7 +6,10 @@ numa cópia local e isolada. A referência de acerto é um pentest manual do gru
 é comparada com essa referência sobre o mesmo alvo.
 
 - **Proposta:** `Proposta_Lab05_Pentest_VocabKids.pdf`
-- **Board:** https://github.com/users/RafaelMouraG/projects/12
+- **Board:** https://github.com/users/RafaelMouraG/projects/14
+- **Dashboard publicado:** https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/
+- **Análise e ameaças à validade:** [`analise.md`](analise.md)
+- **Roteiro da apresentação:** [`apresentacao.md`](apresentacao.md)
 
 > **Ética e autorização.** O app é do grupo e um dos integrantes é o dono, então o teste é
 > autorizado. Mesmo assim, tudo roda numa cópia local e isolada (banco `vocabkids_pentest`, sem
@@ -28,7 +31,14 @@ python -m lab05.coleta.nuclei
 
 # 3. cruza tudo e gera resultados.csv + resumo.json + triagem.csv
 python -m lab05.analise.metricas
+
+# 4. regenera a análise (analise.md) e o dashboard (dashboard/index.html) a partir dos dados versionados
+python -m lab05.analise.analise
+python -m lab05
 ```
+
+Os passos do item 4 não precisam do Docker nem do backend rodando: consomem apenas os dados
+versionados em `lab05/data/`.
 
 O enunciado e os segredos (`.env`) nunca entram no git.
 
@@ -73,12 +83,15 @@ código; nada é inventado.
 
 ## Pastas
 
-| Pasta | O que guarda |
+| Pasta / Arquivo | O que guarda |
 |---|---|
 | `coleta/` | Subida do alvo e as três coletas (manual, ZAP, Nuclei) |
-| `analise/` | Motor de métricas e cruzamento |
-| `data/` | `openapi.json`, achados, referência e resultados |
-| `tests/` | Testes do motor, com `pytest lab05/tests` |
+| `analise/` | Motor de métricas (`metricas.py`) e gerador da análise (`analise.py`) |
+| `dashboard/` | Gerador do dashboard Plotly em página única (`pagina.py`, acionado por `python -m lab05`) |
+| `data/` | `openapi.json`, achados, referência, triagem e resultados |
+| `analise.md` | Leitura dos resultados, ressalva de poder, ameaças à validade e impacto |
+| `apresentacao.md` | Roteiro da apresentação de 10 minutos com mapa do dashboard e tabela de ensaio |
+| `tests/` | Testes do motor, da análise e do dashboard, com `pytest lab05/tests` |
 
 ## Decisões de metodologia
 
