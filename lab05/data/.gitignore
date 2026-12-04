@@ -1,0 +1,6 @@
+# Dumps brutos das ferramentas (grandes e redundantes com os achados_*.json normalizados).
+# Mantemos os normalizados, os resultados, a referência, o openapi e os arquivos pequenos de
+# proveniência (tempo.json, urls.txt, *.stderr.txt). Os brutos se regeram rodando as coletas.
+nuclei/nuclei.jsonl
+zap/zap_report.json
+zap/zap.stdout.txt

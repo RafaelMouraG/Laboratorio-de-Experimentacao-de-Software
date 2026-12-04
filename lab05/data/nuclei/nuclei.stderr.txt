@@ -1,0 +1,28 @@
+
+                     __     _
+   ____  __  _______/ /__  (_)
+  / __ \/ / / / ___/ / _ \/ /
+ / / / / /_/ / /__/ /  __/ /
+/_/ /_/\__,_/\___/_/\___/_/   v3.11.1
+
+		projectdiscovery.io
+
+[INF] Your current nuclei-templates  are outdated. Latest is v10.5.3
+[INF] Successfully updated nuclei-templates (v10.5.3) to /root/nuclei-templates. GoodLuck!
+
+Nuclei Templates v10.5.3 Changelog
+┌───────┬───────┬──────────┬─────────┐
+│ TOTAL │ ADDED │ MODIFIED │ REMOVED │
+├───────┼───────┼──────────┼─────────┤
+│ 2     │ 0     │ 2        │ 0       │
+└───────┴───────┴──────────┴─────────┘
+[INF] Current nuclei version: v3.11.1 (latest)
+[INF] Current nuclei-templates version: v10.5.3 (outdated)
+[INF] New templates added in latest release: 260
+[INF] Templates loaded for current scan: 1753
+[INF] Executing 1753 signed templates from projectdiscovery/nuclei-templates
+[INF] Targets loaded for current scan: 30
+[INF] Templates clustered: 565 (Reduced 15810 Requests)
+[INF] Using Interactsh Server: oast.online
+[INF] Scan completed in 54m. 302 matches found.
+[INF] HTTP connections: 123275 total, 82499 new, 40776 reused (33.1%)

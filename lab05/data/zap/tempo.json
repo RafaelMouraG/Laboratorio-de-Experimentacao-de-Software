@@ -1,0 +1,5 @@
+{
+  "ferramenta": "zap",
+  "segundos": 10.52,
+  "imagem": "ghcr.io/zaproxy/zaproxy:2.16.1"
+}

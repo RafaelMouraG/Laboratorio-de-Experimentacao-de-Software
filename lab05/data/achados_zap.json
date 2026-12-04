@@ -1,0 +1,772 @@
+[
+  {
+    "ferramenta": "zap",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "Insufficient Site Isolation Against Spectre Vulnerability",
+    "severidade": "baixa"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/openapi.json",
+    "categoria_owasp": "API8",
+    "nome": "Insufficient Site Isolation Against Spectre Vulnerability",
+    "severidade": "baixa"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "X-Content-Type-Options Header Missing",
+    "severidade": "baixa"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/openapi.json",
+    "categoria_owasp": "API8",
+    "nome": "X-Content-Type-Options Header Missing",
+    "severidade": "baixa"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "ZAP is Out of Date",
+    "severidade": "baixa"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/1504359683517548502",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/computeMetadata/v1/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/latest/meta-data/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/metadata/instance",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/opc/v1/instance/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/4781773723833355969",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/acesso/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura/1742392373222820927",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura/actuator/health",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura/webhook/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/6112982368619382669",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/perfis/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel/8172774948335186158",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel/entrar/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/me/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios//palpites",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios//palpites/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios//revelar",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios//revelar/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/misterios/792451235580178207",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/onboarding",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/onboarding/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/onboarding/8237536832980333264",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/onboarding/diagnostico/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/palavras/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/palavras/5066496261116055022",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/passaporte/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/passaporte//revelado",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/passaporte//revelado/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/passaporte/6506598662693105488",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis//entrar",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis//entrar/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis/8084075062942943325",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/5173628551549467399",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/questao_id",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/questao_id/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/questao_id/5952891675106676379",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/questao_id/report",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/questoes/questao_id/report/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes//analise",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes//analise/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes//consertos/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes//enviar",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes//enviar/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/5794140784726957256",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/consertos",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/consertos/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/consertos/3811694681399471909",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/redacoes/tema-extra/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/1341383681618543174",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/perfis",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/perfis/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/perfis//resumo",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/perfis//resumo/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/responsavel/perfis/8749417151180188441",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessao/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//fim",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//fim/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//proximo",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//proximo/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//respostas",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes//respostas/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessoes/520748038948593434",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/trilha/",
+    "categoria_owasp": "API8",
+    "nome": "A Client Error response code was returned by the server",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "Non-Storable Content",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "zap",
+    "rota": "/v1/perfis//entrar",
+    "categoria_owasp": "API8",
+    "nome": "Storable and Cacheable Content",
+    "severidade": "info"
+  }
+]

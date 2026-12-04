@@ -1,0 +1,10 @@
+ferramenta,categoria_owasp,nome,severidade,veredito,falha_confirmada
+zap,API8,Insufficient Site Isolation Against Spectre Vulnerability,baixa,VP,HEADERS
+zap,API8,X-Content-Type-Options Header Missing,baixa,VP,HEADERS
+zap,API8,ZAP is Out of Date,baixa,FP,
+zap,API8,A Client Error response code was returned by the server,info,FP,
+zap,API8,Non-Storable Content,info,FP,
+zap,API8,Storable and Cacheable Content,info,FP,
+nuclei,API8,HTTP Missing Security Headers,info,VP,HEADERS
+nuclei,API9,OpenAPI - Detect,info,FP,
+nuclei,API8,ReDoc API Docs - Detect,info,FP,
