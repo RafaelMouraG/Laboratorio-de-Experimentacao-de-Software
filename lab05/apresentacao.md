@@ -16,7 +16,7 @@ metodológicos que não saem direto de um gráfico.
 | Tempo | Bloco | Responsável | Ponto da narrativa | Onde no dashboard |
 |---|---|---|---|---|
 | 0:00 – 1:15 | 1 | Integrante A | Problema, objeto vs. alvo e os 3 critérios | [Seção 1 — Pergunta e desenho](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta) |
-| 1:15 – 2:45 | 2 | Integrante A | GQM, hipóteses, desenho pareado e ética | [Seção 1 — H₀/H₁ e KPIs](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta) |
+| 1:15 – 2:45 | 2 | Integrante A | GQM, hipóteses, desenho pareado e ética | [Seção 1 — H₀/H₁](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta) e [KPIs em "Em resumo"](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#resumo) |
 | 2:45 – 4:15 | 3 | Integrante B | Superfície do alvo e pentest manual (referência) | [Seção 1 — Tabela de 9 provas](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta) |
 | 4:15 – 5:30 | 4 | Integrante B | Coleta reproduzível (ZAP, Nuclei) e decisões metodológicas | [Seção 2 — G1 e triagem](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#descritiva) |
 | 5:30 – 7:00 | 5 | Integrante C | Resultados: precisão, cobertura, concordância e tempo | [Seções 3, 4 e 5 — G2, G3 e G4](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#precisao-cobertura) |
@@ -36,14 +36,14 @@ metodológicos que não saem direto de um gráfico.
   o Lab05 exige avaliar software *real, em operação e de alto impacto*. O VocabKids está na App Store
   (`br.com.vocabkids.vocabkids`, versão `1.0.3+16`, backend FastAPI ativo), mas por ser recém-lançado
   não teria alto impacto sozinho. Ao tornar **ZAP** (6,2 milhões de inicializações/mês segundo a
-  telemetria OWASP) e **Nuclei** (~30 mil estrelas no GitHub, mais de 100 mil profissionais) o
+  telemetria OWASP) e **Nuclei** (33,5 mil estrelas no GitHub em dez. 2026, mais de 100 mil profissionais) o
   **objeto** e o VocabKids apenas o **alvo**, atendemos os três critérios com rigor — e ainda
   mitigamos o conflito de interesse de um integrante ser o dono do app, já que não estamos dando uma
   “nota” ao VocabKids, e sim avaliando os scanners.
 
 ### 2. GQM, hipóteses, desenho pareado e ética (1:15 – 2:45)
 
-**Onde mostrar:** [Seção 1 — Bloco H₀/H₁ e cards de resumo](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta).
+**Onde mostrar:** [Seção 1 — Bloco H₀/H₁](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#pergunta) e os cards de KPI do [bloco "Em resumo"](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#resumo).
 
 - **Métricas (GQM):** concordância (Jaccard e kappa de Cohen), confiabilidade (precisão `VP/(VP+FP)`
   para evitar a Lei de Goodhart de contar alertas crus), cobertura no OWASP API Security Top 10 (2023)
@@ -126,7 +126,7 @@ metodológicos que não saem direto de um gráfico.
 
 **Onde mostrar:**
 - [Seção 6 — G5 (McNemar e curva de p-valor mínimo)](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#mcnemar)
-- [Seção 7 — Ameaças à validade, impacto e conclusão](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#validade-conclusao)
+- [Seção 7 — Impacto, limites e conclusão](https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/#validade-conclusao)
 
 - **G5 — McNemar e a ressalva de poder (ponto que não sai sozinho do p-valor):**
   na matriz 2×2 temos `a = 1`, `d = 1` e **zero pares discordantes (`b = 0, c = 0`)**, logo

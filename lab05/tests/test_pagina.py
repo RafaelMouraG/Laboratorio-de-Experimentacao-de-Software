@@ -95,6 +95,44 @@ def test_textos_e_secoes_batem_com_os_dados_versionados(html):
         assert ameaca in validade
 
 
+def test_resumo_abre_a_pagina_respondendo_as_duas_perguntas_do_enunciado(html):
+    assert html.index('<section id="resumo">') < html.index('<section id="pergunta">')
+    resumo = _secao(html, "resumo")
+    assert "O que o estudo mostrou" in resumo
+    assert "O que isso significa para quem usa" in resumo
+
+
+def test_secao_pergunta_traz_alto_impacto_com_fonte_e_reaproveitamento(html):
+    pergunta = _secao(html, "pergunta")
+    assert "6,2 milhões" in pergunta and "https://www.zaproxy.org/docs/statistics/bar-charts/#zap-starts" in pergunta
+    assert "33,5 mil" in pergunta and "https://github.com/projectdiscovery/nuclei" in pergunta
+    for lab in ("Lab01", "Lab02", "Lab04"):
+        assert lab in pergunta
+
+
+def test_gqm_completo_abre_a_secao_pergunta(html):
+    pergunta = _secao(html, "pergunta")
+    assert pergunta.index("Objetivo (GQM, template de Basili)") < pergunta.index("Hipóteses")
+    for termo in ("Analisar", "com o propósito de", "com respeito a", "do ponto de vista do", "no contexto de"):
+        assert termo in pergunta
+    for rotulo in ("Principal", "Apoio (i)", "Apoio (ii)", "Apoio (iii)", "Apoio (iv)"):
+        assert f"<strong>{rotulo}</strong>" in pergunta
+
+
+def test_validade_traz_impacto_e_o_que_nao_da_para_afirmar(html):
+    validade = _secao(html, "validade-conclusao")
+    assert "Impacto para quem mantém uma API" in validade
+    assert "O que não dá para afirmar" in validade
+    for categoria in ("Natureza", "Objetivos", "Abordagem", "Procedimentos", "Tempo", "Controle", "Nível de evidência"):
+        assert categoria in validade
+
+
+def test_tabelas_densas_ficam_recolhidas(html):
+    assert "<details>" in _secao(html, "descritiva")
+    assert "<details>" in _secao(html, "mcnemar")
+    assert _secao(html, "validade-conclusao").count("<details>") == 2
+
+
 def test_gerar_nao_recalcula_coleta_nem_metricas(tmp_path, monkeypatch):
     def falhar(*args, **kwargs):
         raise AssertionError("o dashboard não deve recalcular coleta nem métricas")
