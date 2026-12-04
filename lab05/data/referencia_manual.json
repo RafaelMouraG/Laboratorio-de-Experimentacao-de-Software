@@ -1,0 +1,147 @@
+[
+  {
+    "id": "INJECAO",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "Injeção de SQL nos campos de entrada",
+    "severidade": "alta",
+    "confirmada": false,
+    "evidencia": "cargas de SQL em conta.nome -> HTTP [200, 200]; lido de volta: [\"x'; DROP TABLE conta;--\", \"a' OR '1'='1\"]; literal: True; health após DROP: ok",
+    "palavras_chave": [
+      "sql",
+      "injection",
+      "injeç"
+    ]
+  },
+  {
+    "id": "JWT-FORJADO",
+    "rota": "/v1/me",
+    "categoria_owasp": "API2",
+    "nome": "Forjar JWT (alg=none / segredo errado)",
+    "severidade": "alta",
+    "confirmada": false,
+    "evidencia": "alg=none -> HTTP 401; assinatura errada -> HTTP 401 (esperado 401 nos dois)",
+    "palavras_chave": [
+      "jwt",
+      "token",
+      "authentication",
+      "alg",
+      "signature",
+      "assinatura"
+    ]
+  },
+  {
+    "id": "BOLA-RESUMO",
+    "rota": "/v1/responsavel/perfis/{id}/resumo",
+    "categoria_owasp": "API1",
+    "nome": "Ler dados de criança de outra conta (BOLA)",
+    "severidade": "alta",
+    "confirmada": false,
+    "evidencia": "A pede resumo do perfil 17 (conta B) -> HTTP 404 (esperado 403/404)",
+    "palavras_chave": [
+      "bola",
+      "idor",
+      "object level",
+      "access control",
+      "authorization"
+    ]
+  },
+  {
+    "id": "BFLA-CONTA",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API5",
+    "nome": "Token de aluno em rota de responsável (BFLA)",
+    "severidade": "alta",
+    "confirmada": false,
+    "evidencia": "token de aluno em GET /v1/conta -> HTTP 403 (esperado 401/403)",
+    "palavras_chave": [
+      "bfla",
+      "function level",
+      "privilege",
+      "forbidden"
+    ]
+  },
+  {
+    "id": "HEADERS",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "Cabeçalhos de segurança HTTP ausentes",
+    "severidade": "baixa",
+    "confirmada": true,
+    "evidencia": "GET /health sem: strict-transport-security, x-content-type-options, x-frame-options, content-security-policy",
+    "palavras_chave": [
+      "header",
+      "x-content-type",
+      "hsts",
+      "strict-transport",
+      "csp",
+      "content security",
+      "x-frame",
+      "clickjack",
+      "site isolation",
+      "spectre",
+      "cross-origin",
+      "content-type-options"
+    ]
+  },
+  {
+    "id": "CORS",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "CORS reflete origem não autorizada",
+    "severidade": "media",
+    "confirmada": false,
+    "evidencia": "Origin http://atacante.example -> Access-Control-Allow-Origin: None",
+    "palavras_chave": [
+      "cors",
+      "cross-origin resource",
+      "access-control-allow-origin"
+    ]
+  },
+  {
+    "id": "WEBHOOK-TEMPO",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API2",
+    "nome": "Segredo do webhook comparado sem tempo constante",
+    "severidade": "baixa",
+    "confirmada": true,
+    "evidencia": "segredo errado -> HTTP 401 (esperado 401). Comparação `recebido != esperado` em app/assinatura/routes.py não é de tempo constante (deveria usar hmac.compare_digest).",
+    "palavras_chave": [
+      "webhook",
+      "timing",
+      "constant",
+      "compare_digest"
+    ]
+  },
+  {
+    "id": "GATE-ASSINATURA",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API6",
+    "nome": "Limite de lotes grátis sem assinatura",
+    "severidade": "media",
+    "confirmada": false,
+    "evidencia": "GET /v1/acesso -> HTTP 200, lotes_gratis_restantes=2",
+    "palavras_chave": [
+      "business flow",
+      "subscription",
+      "assinatura",
+      "lotes"
+    ]
+  },
+  {
+    "id": "RL-LOGIN",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API4",
+    "nome": "Força bruta no login sem limite",
+    "severidade": "media",
+    "confirmada": false,
+    "evidencia": "40 logins errados seguidos -> 1 aceitos antes do primeiro 429; 429 apareceu: True. Janela fixa de 60s por processo (código).",
+    "palavras_chave": [
+      "rate",
+      "brute",
+      "força bruta",
+      "limit",
+      "429"
+    ]
+  }
+]

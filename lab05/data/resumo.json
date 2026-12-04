@@ -1,0 +1,46 @@
+{
+  "falhas_confirmadas": 2,
+  "zap": {
+    "achados": 6,
+    "vp": 2,
+    "fp": 4,
+    "precisao": 0.3333333333333333,
+    "cobertura": 1,
+    "detectou": [
+      "HEADERS"
+    ],
+    "tempo_s": 10.52
+  },
+  "nuclei": {
+    "achados": 3,
+    "vp": 1,
+    "fp": 2,
+    "precisao": 0.3333333333333333,
+    "cobertura": 1,
+    "detectou": [
+      "HEADERS"
+    ],
+    "tempo_s": 3275.09
+  },
+  "jaccard": 0.0,
+  "kappa_cohen": -0.5714285714285716,
+  "mcnemar": {
+    "b_so_zap": 0,
+    "c_so_nuclei": 0,
+    "discordantes": 0,
+    "p_valor": 1.0,
+    "razao_de_chances": null
+  },
+  "categorias_owasp": {
+    "API1": "Broken Object Level Authorization",
+    "API2": "Broken Authentication",
+    "API3": "Broken Object Property Level Authorization",
+    "API4": "Unrestricted Resource Consumption",
+    "API5": "Broken Function Level Authorization",
+    "API6": "Unrestricted Access to Sensitive Business Flows",
+    "API7": "Server Side Request Forgery",
+    "API8": "Security Misconfiguration",
+    "API9": "Improper Inventory Management",
+    "API10": "Unsafe Consumption of APIs"
+  }
+}

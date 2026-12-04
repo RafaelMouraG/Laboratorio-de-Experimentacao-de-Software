@@ -1,0 +1,2116 @@
+[
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/palpites",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/responsavel/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/acesso",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta/perfis",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/conta",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura/webhook",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/assinatura",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/health",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/me",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/onboarding/diagnostico",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/misterios/1/revelar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/palavras/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte/1/revelado",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/passaporte",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/questoes/1/report",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/perfis/1/entrar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/analise",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/tema-extra",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/enviar",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/redacoes/1/consertos/1",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/responsavel/perfis/1/resumo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessao",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/fim",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/proximo",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/sessoes/1/respostas",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/v1/trilha",
+    "categoria_owasp": "API8",
+    "nome": "HTTP Missing Security Headers",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/openapi.json",
+    "categoria_owasp": "API9",
+    "nome": "OpenAPI - Detect",
+    "severidade": "info"
+  },
+  {
+    "ferramenta": "nuclei",
+    "rota": "/redoc",
+    "categoria_owasp": "API8",
+    "nome": "ReDoc API Docs - Detect",
+    "severidade": "info"
+  }
+]
