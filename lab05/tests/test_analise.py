@@ -3,7 +3,7 @@ import shutil
 
 import pytest
 
-from lab05.analise import analise
+from lab05.analise import analise, graficos_relatorio
 from lab05.coleta.comum import DATA
 
 
@@ -85,3 +85,11 @@ def test_gerar_markdown_contem_respostas_ameacas_e_bate_com_versionado(tmp_path)
 
     # O arquivo versionado em lab05/analise.md precisa estar sincronizado com o código.
     assert analise.DESTINO_MD.read_text(encoding="utf-8") == texto
+
+
+def test_gerar_figuras_estaticas_do_relatorio(tmp_path):
+    geradas = graficos_relatorio.gerar_todas(tmp_path)
+    assert len(geradas) == 5
+    for caminho in geradas:
+        assert caminho.exists()
+        assert caminho.stat().st_size > 10_000

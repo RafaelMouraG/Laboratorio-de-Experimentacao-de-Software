@@ -9,6 +9,7 @@ numa cópia local e isolada. A referência de acerto é um pentest manual do gru
 - **Board:** https://github.com/users/RafaelMouraG/projects/14
 - **Dashboard publicado:** https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/
 - **Análise e ameaças à validade:** [`analise.md`](analise.md)
+- **Relatório completo (PDF / LaTeX):** [`relatorio/Relatorio_Lab05.pdf`](relatorio/Relatorio_Lab05.pdf) ([fonte LaTeX](relatorio/relatorio.tex))
 - **Roteiro da apresentação:** [`apresentacao.md`](apresentacao.md)
 
 > **Ética e autorização.** O app é do grupo e um dos integrantes é o dono, então o teste é
@@ -32,8 +33,9 @@ python -m lab05.coleta.nuclei
 # 3. cruza tudo e gera resultados.csv + resumo.json + triagem.csv
 python -m lab05.analise.metricas
 
-# 4. regenera a análise (analise.md) e o dashboard (dashboard/index.html) a partir dos dados versionados
+# 4. regenera a análise (analise.md), as figuras do relatório e o dashboard (dashboard/index.html)
 python -m lab05.analise.analise
+python -m lab05.analise.graficos_relatorio
 python -m lab05
 ```
 
@@ -86,8 +88,9 @@ código; nada é inventado.
 | Pasta / Arquivo | O que guarda |
 |---|---|
 | `coleta/` | Subida do alvo e as três coletas (manual, ZAP, Nuclei) |
-| `analise/` | Motor de métricas (`metricas.py`) e gerador da análise (`analise.py`) |
+| `analise/` | Motor de métricas (`metricas.py`), análise (`analise.py`) e figuras do relatório (`graficos_relatorio.py`) |
 | `dashboard/` | Gerador do dashboard Plotly em página única (`pagina.py`, acionado por `python -m lab05`) |
+| `relatorio/` | Relatório completo em PDF (`Relatorio_Lab05.pdf`), fonte LaTeX (`relatorio.tex`) e figuras PNG |
 | `data/` | `openapi.json`, achados, referência, triagem e resultados |
 | `analise.md` | Leitura dos resultados, ressalva de poder, ameaças à validade e impacto |
 | `apresentacao.md` | Roteiro da apresentação de 10 minutos com mapa do dashboard e tabela de ensaio |

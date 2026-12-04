@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\sloppy
+
+\definecolor{navy}{HTML}{14213D}
+\definecolor{slate}{HTML}{475569}
+\definecolor{softbg}{HTML}{F4F7FB}
+\definecolor{accent}{HTML}{2563EB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=accent,
+  citecolor=navy,
+  pdftitle={Relatório Lab05 — Pentest no VocabKids: OWASP ZAP x Nuclei},
+  pdfauthor={Athos Marques Ribeiro Fonseca, Mateus Araujo Santos, Rafael Ganascini de Moura}
+}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% --- Cabeçalho institucional ---
+\begin{center}
+  {\LARGE\bfseries\color{navy} Relatório de Laboratório — Lab05}\\[0.35em]
+  {\large\bfseries Avaliação Empírica de Scanners de Segurança em uma API Real:\\OWASP ZAP $\times$ Nuclei sobre o Backend do VocabKids}\\[0.5em]
+  {\small\color{slate} Laboratório de Experimentação de Software · Engenharia de Software · PUC Minas · 6º Período (Noite)}
+\end{center}
+
+\vspace{0.3em}
+\noindent
+{\small
+\begin{tabularx}{\textwidth}{@{}L{4.0cm}Y@{}}
+  \toprule
+  \textbf{Professor} & Danilo Maia \\
+  \textbf{Grupo (trio)} & Athos Marques Ribeiro Fonseca · Mateus Araujo Santos · Rafael Ganascini de Moura \\
+  \textbf{Repositório} & \url{https://github.com/RafaelMouraG/Laboratorio-de-Experimentacao-de-Software} \\
+  \textbf{GitHub Projects (Lab05)} & \url{https://github.com/users/RafaelMouraG/projects/14} \\
+  \textbf{Dashboard interativo} & \url{https://rafaelmourag.github.io/Laboratorio-de-Experimentacao-de-Software/lab05/} \\
+  \textbf{Data} & 4 de dezembro de 2026 \\
+  \bottomrule
+\end{tabularx}}
+
+\vspace{0.6em}
+\noindent\colorbox{softbg}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\textbf{Resumo.} Este estudo avalia empiricamente o grau de concordância, a confiabilidade (precisão), a cobertura no \textit{OWASP API Security Top 10 (2023)} e o custo em tempo de duas ferramentas automáticas de varredura de alto impacto — \textbf{OWASP ZAP} e \textbf{Nuclei} — quando executadas contra o mesmo backend real (\textbf{VocabKids}, FastAPI v1.0.3+16, 29 rotas, em cópia local isolada e autorizada). A referência de acerto vem de um pentest manual com 9 provas, que confirmou \textbf{2 vulnerabilidades} (\texttt{HEADERS} em API8 e \texttt{WEBHOOK-TEMPO} em API2) e \textbf{7 controles eficazes}. Ambas as ferramentas empataram em \textbf{precisão (33,3\%)}, \textbf{detecção das confirmadas (50,0\%, 1/2)} e \textbf{cobertura OWASP (1/10, apenas API8)}. Na chave literal \texttt{(categoria, nome)}, a concordância foi nula no índice de Jaccard (\textbf{0,000}) e negativa no kappa de Cohen (\textbf{-0,571}), contrastando com \textbf{100\%} de concordância no nível das falhas confirmadas (ambas detectaram \texttt{HEADERS} e perderam \texttt{WEBHOOK-TEMPO}). O teste de McNemar não aponta diferença ($b=0$, $c=0$, $p=1{,}0000$), com ressalva explícita de poder nulo para $n=2$ (piso matemático $p \ge 0{,}50$). A diferença prática decisiva foi o tempo: \textbf{10,52~s} no ZAP contra \textbf{54~min~35~s} no Nuclei (\textbf{311,3$\times$} mais lento).}}
+
+% ============================================================================
+\section{Introdução}
+
+Equipes de engenharia de software recorrem frequentemente a scanners automáticos de segurança (\textit{Dynamic Application Security Testing}, DAST) para detectar vulnerabilidades em APIs antes da publicação. Entretanto, a confiança prática nessas ferramentas costuma apoiar-se em listas de recursos ou na contagem bruta de alertas, ignorando duas questões centrais para quem mantém um sistema em produção: se ferramentas distintas chegam ao mesmo diagnóstico sobre um mesmo alvo real e qual fração dos alertas emitidos corresponde a falhas verdadeiras.
+
+Este laboratório investiga esse problema por meio de um experimento controlado comparando duas ferramentas abertas de amplo uso no mercado — \textbf{OWASP ZAP} e \textbf{Nuclei} — sobre uma cópia local isolada do backend do aplicativo \textbf{VocabKids} (versão \texttt{1.0.3+16}, publicado na App Store sob o identificador \texttt{br.com.vocabkids.vocabkids}).
+
+\subsection{Separação entre objeto e alvo e atendimento aos três critérios}
+
+O enunciado do Lab05 exige estudar um software \textit{real}, \textit{em operação} e de \textit{alto impacto}. Um aplicativo recém-lançado como o VocabKids cumpre os critérios de software real e em operação (publicado na App Store com backend FastAPI ativo), mas não atenderia isoladamente ao critério de alto impacto. Para resolver essa restrição metodológica com rigor — e simultaneamente mitigar o conflito de interesse decorrente de um dos integrantes ser o dono do aplicativo — o estudo separa explicitamente \textbf{objeto} e \textbf{alvo}:
+
+\begin{itemize}
+  \item \textbf{Objeto de pesquisa (software avaliado):} \textbf{OWASP ZAP} (mantido pela OWASP, com releases ativos em 2026 e 6,2 milhões de inicializações registradas em novembro de 2025 pela telemetria oficial em \texttt{zaproxy.org/docs/statistics}) e \textbf{Nuclei} (mantido pela ProjectDiscovery, imagem Docker atualizada em 2026, cerca de 28 a 32 mil estrelas no GitHub e adoção reportada de mais de 100 mil profissionais de segurança). Ambos atendem simultaneamente aos critérios de software real, em operação e de alto impacto.
+  \item \textbf{Alvo do experimento:} cópia local e isolada do backend FastAPI do VocabKids (\texttt{1.0.3+16}), executada exclusivamente como instrumento de medição controlada, sem qualquer exposição de dados reais de crianças.
+\end{itemize}
+
+\subsection{Perguntas de pesquisa, GQM e hipóteses}
+
+No template GQM (\textit{Goal--Question--Metric}) de Basili, Caldiera e Rombach~\cite{basili1994gqm}, o objetivo do estudo é: \textit{analisar ferramentas automáticas de varredura de segurança, com o propósito de avaliar, no que diz respeito à concordância, precisão, cobertura e custo em tempo, do ponto de vista do desenvolvedor que mantém o aplicativo, no contexto de um teste de invasão sobre um backend FastAPI real em ambiente local}.
+
+\begin{itemize}
+  \item \textbf{Pergunta principal:} quando rodam contra um aplicativo real, o OWASP ZAP e o Nuclei concordam nas falhas que apontam, e com que confiabilidade cada um acerta?
+  \item \textbf{Perguntas de apoio:} (i)~qual é a precisão de cada ferramenta frente à referência manual? (ii)~qual é a cobertura no \textit{OWASP API Security Top 10 (2023)}? (iii)~qual é o custo em tempo de varredura? (iv)~o teste pareado de McNemar indica diferença estatística na taxa de detecção das falhas confirmadas?
+\end{itemize}
+
+Formulam-se as hipóteses para o teste pareado bicaudal ($\alpha = 0{,}05$):
+\begin{itemize}
+  \item \textbf{$H_0$ (hipótese nula):} não há diferença entre o OWASP ZAP e o Nuclei na taxa de detecção de falhas reais confirmadas sobre o mesmo alvo.
+  \item \textbf{$H_1$ (hipótese alternativa):} há diferença entre as duas ferramentas na taxa de detecção de falhas reais confirmadas.
+\end{itemize}
+
+% ============================================================================
+\section{Contexto, Superfície de Ataque e Ética}
+
+Este laboratório encerra a sequência experimental da disciplina e reaproveita diretamente práticas dos laboratórios anteriores: a coleta automatizada e versionada em repositório do Lab01; o desenho comparativo entre ferramenta automática e referência manual de pessoas do Lab02; e a discussão rigorosa de escolha do teste estatístico, erro tipo~I, tamanho do efeito e poder estatístico desenvolvida no Lab04. Na qualidade de produto, o estudo enquadra-se na característica \textbf{Segurança} da norma \textbf{ISO/IEC 25010}~\cite{iso25010}.
+
+O alvo é o backend FastAPI do VocabKids (\texttt{1.0.3+16}), cuja especificação \texttt{openapi.json} versionada em \texttt{lab05/data/openapi.json} expõe \textbf{29 rotas} e \textbf{32 operações HTTP} distribuídas nos domínios de identidade, sessão, trilha de aprendizagem, passaporte, redações, assinatura e área do responsável. A Tabela~\ref{tab:superficie} sintetiza a superfície de ataque levantada a partir do código-fonte e mapeada para o \textit{OWASP API Security Top 10 (2023)}~\cite{owasp2023api}.
+
+\begin{table}[H]
+\centering
+\caption{Superfície de ataque do backend VocabKids e mapeamento no OWASP API Security Top 10 (2023).}
+\label{tab:superficie}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}XL{2.1cm}@{}}
+  \toprule
+  \textbf{Área do backend} & \textbf{O que foi testado} & \textbf{OWASP API} \\
+  \midrule
+  Login e token (JWT HS256) & Forjar token com \texttt{alg=none} e assinatura com segredo inválido & API2 \\
+  Perfis e área do responsável & Trocar identificadores para ler dados de criança de outra conta (BOLA) & API1 \\
+  Rotas de responsável & Usar token de papel \textit{aluno} em rota restrita ao responsável (BFLA) & API5 \\
+  Gate de assinatura (\texttt{/v1/sessoes}) & Verificar controle de limite de dois lotes grátis no backend & API6 \\
+  Rate limit em memória (60~s) & Força bruta no login (\texttt{POST /v1/sessao}) e disparo de HTTP 429 & API4 \\
+  Webhook do RevenueCat & Segredo comparado com \texttt{!=} (comparação não constante no tempo) & API2 \\
+  CORS e cabeçalhos HTTP & Origem não autorizada refletida e cabeçalhos de segurança ausentes & API8 \\
+  Campos de texto (\texttt{/v1/conta}) & Cargas de injeção SQL contra o SQLAlchemy Core parametrizado & API8 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Ética, autorização e proteção de dados.} O teste é expressamente autorizado porque o aplicativo pertence ao grupo e um dos integrantes é o proprietário. Ainda assim, nenhum teste atingiu o ambiente de produção ou sistemas de terceiros: toda a execução ocorreu em instância local isolada com banco dedicado (\texttt{vocabkids\_pentest}), sem rede externa, com segredos gerados em tempo de execução e populada exclusivamente por seeds de demonstração e contas sintéticas de teste. Nenhum dado pessoal real de crianças foi acessado ou coletado. A severidade contextual de eventuais falhas de autorização entre contas dialoga diretamente com a LGPD~\cite{lgpd2018} e o Estatuto da Criança e do Adolescente em ambiente digital.
+
+% ============================================================================
+\section{Metodologia}
+
+\subsection{Desenho experimental e variáveis}
+
+O experimento adota um \textbf{desenho pareado}: as duas ferramentas (variável independente / tratamento, com dois níveis: \texttt{zap} e \texttt{nuclei}) executam contra exatamente a mesma instância do alvo e são avaliadas sobre o mesmo conjunto de falhas confirmadas pelo pentest manual. O pareamento das observações binárias (detectou / não detectou) sobre cada falha real habilita o \textbf{teste exato de McNemar}~\cite{mcnemar1947}.
+
+As variáveis dependentes medidas são: (1)~detecção pareada de cada falha confirmada (sim/não); (2)~precisão sobre achados distintos; (3)~cobertura em categorias do OWASP API Top 10 com ao menos um verdadeiro positivo; (4)~concordância entre ferramentas via índice de Jaccard e kappa de Cohen~\cite{cohen1960}; e (5)~tempo total de varredura em segundos. Contar achados crus sem precisão violaria a Lei de Goodhart~\cite{goodhart1975}, pois um scanner pode inflar seu volume com falsos positivos ou repetições por endpoint.
+
+\subsection{Principais desafios e decisões metodológicas}
+
+Durante a instrumentação e coleta surgiram três desafios técnicos concretos, cujas decisões foram documentadas em código e no \texttt{lab05/README.md}:
+
+\begin{enumerate}
+  \item \textbf{Rate limit na fase de varredura:} o alvo implementa limitação de requisições em janela fixa de 60~s. Com o rate limit ligado, as ferramentas recebiam respostas HTTP \texttt{429} em cascata — apenas o ZAP gerou 11 falsos positivos artificiais por esse motivo. Decidiu-se coletar a \textbf{referência manual com rate limit ligado} (validando o controle \texttt{RL-LOGIN}) e rodar \textbf{ZAP e Nuclei com rate limit desligado}, medindo detecção de vulnerabilidades e não reação ao freio de tráfego. As duas vulnerabilidades confirmadas (\texttt{HEADERS} e \texttt{WEBHOOK-TEMPO}) independem do rate limit.
+  \item \textbf{Recorte de templates e concorrência do Nuclei:} contra um único worker do \texttt{uvicorn}, o conjunto integral do Nuclei (11.586 templates, majoritariamente CVEs de produtos específicos como WordPress e painéis administrativos) saturava o backend, disparava timeouts e abortava a varredura como \textit{unresponsive}. Adotou-se um recorte equivalente ao escopo de API do ZAP (\texttt{http/misconfiguration/}, \texttt{http/exposures/} e \texttt{http/miscellaneous/}), com concorrência estrangulada (\texttt{-c 10 -rate-limit 40 -bulk-size 10 -retries 1 -timeout 10 -no-mhe}) sobre as 30 URLs extraídas do \texttt{openapi.json}.
+  \item \textbf{Normalização e casamento de achados na triagem:} scanners reportam o mesmo alerta dezenas de vezes (uma por rota) e não rotulam achados com códigos \texttt{API1--API10}. O motor (\texttt{lab05/analise/metricas.py}) colapsa ocorrências repetidas pela chave \texttt{(categoria\_owasp, nome)}, mapeia alertas por heurística revisável (\texttt{mapa\_owasp.py}) e casa um achado com uma falha confirmada exigindo \textbf{mesma categoria OWASP e palavra-chave específica da falha}, evitando que qualquer alerta genérico em \texttt{API8} vire verdadeiro positivo indevidamente. Toda a triagem fica versionada e auditável em \texttt{lab05/data/triagem.csv}.
+\end{enumerate}
+
+\subsection{Etapas, divisão do trio e gestão no Kanban}
+
+O trabalho foi organizado no GitHub Projects v2 (\texttt{projects/14}, colunas \textit{Backlog $\rightarrow$ To Do $\rightarrow$ Doing $\rightarrow$ Review $\rightarrow$ Done}), dividindo as entregas entre instrumentação/coleta/motor de métricas e análise/dashboard/relatório/roteiro, conforme a Tabela~\ref{tab:etapas}.
+
+\begin{table}[H]
+\centering
+\caption{Rastreabilidade das etapas, entregas e issues do Lab05 no GitHub Projects.}
+\label{tab:etapas}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{2.2cm}XL{2.6cm}@{}}
+  \toprule
+  \textbf{Milestone} & \textbf{Issues} & \textbf{Entregas efetivas} & \textbf{Responsável} \\
+  \midrule
+  Sprint 1 & \#174, \#175 & Proposta (\texttt{Proposta\_Lab05\_Pentest\_VocabKids.pdf}), subida reproduzível do alvo (\texttt{subir\_alvo.sh}), \texttt{openapi.json} e pentest manual (\texttt{referencia\_manual.json}) & Mateus Araujo (com revisão do trio) \\
+  Sprint 2 & \#176, \#177, \#178 & Coletas Docker pinadas do ZAP e do Nuclei, normalização, motor de métricas (\texttt{metricas.py}), \texttt{resultados.csv}, \texttt{resumo.json}, \texttt{triagem.csv} e testes unitários & Mateus Araujo \\
+  Sprint 2 / S03 & \#179, \#180 & Análise estatística e ameaças à validade (\texttt{analise.py}, \texttt{analise.md}), dashboard Plotly (\texttt{python -m lab05}), CI/Pages e suíte de testes & Rafael Moura \\
+  Entrega final & \#181 & Roteiro de apresentação de 10~min (\texttt{apresentacao.md}), figuras estáticas (\texttt{graficos\_relatorio.py}) e este relatório PDF & Rafael Moura (ensaio com o trio) \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ambiente, ferramentas e tabela de métricas}
+
+As coletas automáticas rodaram em containers Docker com imagens fixas: \texttt{ghcr.io/zaproxy/zaproxy:2.16.1} (\texttt{zap-api-scan.py -f openapi}) e \texttt{projectdiscovery/nuclei:v3.11.1} (volume fixo \texttt{lab05-nuclei-templates}). O pentest manual usou Python~3 com \texttt{httpx} e \texttt{PyJWT}. O motor de métricas, a análise, o dashboard e as figuras usam Python~3, \texttt{scipy}, \texttt{plotly}, \texttt{matplotlib} e \texttt{pytest} (22 testes automatizados passando em \texttt{lab05/tests/}). A Tabela~\ref{tab:metricas} formaliza todas as métricas.
+
+\begin{table}[H]
+\centering
+\caption{Definição operacional das métricas do estudo (GQM).}
+\label{tab:metricas}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}YL{2.2cm}L{3.5cm}@{}}
+  \toprule
+  \textbf{Métrica} & \textbf{Definição operacional} & \textbf{Escala / Unid.} & \textbf{Fonte} \\
+  \midrule
+  Precisão & $\text{VP} / (\text{VP} + \text{FP})$ sobre achados distintos \texttt{(categoria, nome)} & Razão (0--100\%) & \texttt{resultados.csv}, \texttt{triagem.csv} \\
+  Recall (detecção) & Falhas confirmadas detectadas / total de falhas confirmadas & Razão (0--100\%) & \texttt{resultados.csv}, \texttt{resumo.json} \\
+  Cobertura OWASP & Quantidade de categorias \texttt{API1--API10} com $\ge 1$ VP & Contagem (0--10) & \texttt{resultados.csv} \\
+  Índice de Jaccard & $|S_{\text{ZAP}} \cap S_{\text{Nuclei}}| / |S_{\text{ZAP}} \cup S_{\text{Nuclei}}|$ em chaves distintas & Razão (0--1) & \texttt{metricas.py} \\
+  Kappa de Cohen & $(p_o - p_e) / (1 - p_e)$ sobre universo $S_{\text{ZAP}} \cup S_{\text{Nuclei}} \cup R$ & Intervalar ($[-1,1]$) & \texttt{metricas.py} \\
+  Teste de McNemar & Binomial exato bicaudal sobre discordantes $(b, c)$ nas confirmadas & p-valor; OR $b/c$; $\Delta$ p.p. & \path{scipy.stats.binomtest} \\
+  Tempo de varredura & Tempo de relógio monotônico do container de ponta a ponta & Segundos (s) & \texttt{tempo.json} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Resultados e Discussão}
+
+\subsection{Coleta de dados e referência manual}
+
+O pentest manual executou \textbf{9 provas} sobre a superfície de 29 rotas do VocabKids (Tabela~\ref{tab:manual}), sem dados ausentes nem descarte de registros. Sete controles de segurança seguraram adequadamente; \textbf{duas vulnerabilidades reais foram confirmadas}: ausência de cabeçalhos HTTP de segurança (\texttt{HEADERS}, API8, severidade baixa) e comparação não constante no tempo do segredo do webhook do RevenueCat (\texttt{WEBHOOK-TEMPO}, API2, severidade baixa, confirmada em \texttt{app/assinatura/routes.py}).
+
+\begin{table}[H]
+\centering
+\caption{Resultado completo das 9 provas do pentest manual (\texttt{referencia\_manual.json}).}
+\label{tab:manual}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{3.3cm}L{1.2cm}L{1.8cm}Y@{}}
+  \toprule
+  \textbf{ID} & \textbf{Rota} & \textbf{OWASP} & \textbf{Veredito} & \textbf{Evidência registrada} \\
+  \midrule
+  \texttt{HEADERS} & \path{/health} & API8 & \textbf{Confirmada} & Ausentes: \path{strict-transport-security}, \path{x-content-type-options}, \path{x-frame-options}, \path{content-security-policy} \\
+  \texttt{WEBHOOK-TEMPO} & \path{/v1/assinatura/webhook} & API2 & \textbf{Confirmada} & Segredo errado $\rightarrow$ HTTP 401; código usa \texttt{recebido != esperado} em vez de \path{hmac.compare_digest} \\
+  \texttt{INJECAO} & \path{/v1/conta} & API8 & Controlada & Cargas SQL devolvidas literalmente (SQLAlchemy parametrizado); \path{/health} ok após \texttt{DROP} \\
+  \texttt{JWT-FORJADO} & \path{/v1/me} & API2 & Controlada & \texttt{alg=none} $\rightarrow$ HTTP 401; assinatura inválida $\rightarrow$ HTTP 401 \\
+  \texttt{BOLA-RESUMO} & \path{/v1/responsavel/perfis/{id}/resumo} & API1 & Controlada & Conta A pedindo perfil da conta B $\rightarrow$ HTTP 404 \\
+  \texttt{BFLA-CONTA} & \path{/v1/conta} & API5 & Controlada & Token de aluno em rota de responsável $\rightarrow$ HTTP 403 \\
+  \texttt{CORS} & \path{/health} & API8 & Controlada & \texttt{Origin:} \path{http://atacante.example} não refletida (\texttt{None}) \\
+  \texttt{GATE-ASSINATURA} & \path{/v1/sessoes} & API6 & Controlada & Backend controla \path{lotes_gratis_restantes=2} em \texttt{GET} \path{/v1/acesso} \\
+  \texttt{RL-LOGIN} & \path{/v1/sessao} & API4 & Controlada & 40 logins errados seguidos $\rightarrow$ HTTP 429 disparado após 1 tentativa aceita \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Resumo consolidado, triagem e Lei de Goodhart}
+
+A Tabela~\ref{tab:consolidado} consolida todas as métricas extraídas de \texttt{lab05/data/resultados.csv} e \texttt{resumo.json}, e a Tabela~\ref{tab:triagem} apresenta a triagem completa de cada achado distinto.
+
+\begin{table}[H]
+\centering
+\caption{Quadro consolidado de métricas — OWASP ZAP $\times$ Nuclei (\texttt{lab05/data/resultados.csv}).}
+\label{tab:consolidado}
+\small
+\begin{tabularx}{\textwidth}{@{}X R{2.8cm} R{3.0cm} R{3.4cm}@{}}
+  \toprule
+  \textbf{Métrica} & \textbf{OWASP ZAP} & \textbf{Nuclei} & \textbf{Par / Diferença} \\
+  \midrule
+  Ocorrências brutas normalizadas & 110 & 302 & — \\
+  Achados distintos \texttt{(categoria, nome)} & 6 & 3 & $+3$ \\
+  Verdadeiros positivos (VP) & 2 & 1 & $+1$ \\
+  Falsos positivos (FP) & 4 & 2 & $+2$ \\
+  Precisão $\text{VP} / (\text{VP} + \text{FP})$ & 33,3\% (0,3333) & 33,3\% (0,3333) & 0,0 p.p. \\
+  Falhas confirmadas detectadas (recall) & 1/2 (50,0\%) & 1/2 (50,0\%) & 0,0 p.p. \\
+  Cobertura OWASP API Top 10 & 1/10 (API8) & 1/10 (API8) & 0 \\
+  Tempo de varredura & 10,52 s & 54 min 35 s (3.275,09 s) & Nuclei 311,3$\times$ mais lento \\
+  Índice de Jaccard & — & — & 0,0000 \\
+  Kappa de Cohen & — & — & $-0{,}5714$ \\
+  McNemar exato ($b=0$, $c=0$) & — & — & $p = 1{,}0000$ (OR indef.) \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Triagem completa dos achados distintos (\texttt{triagem.csv}).}
+\label{tab:triagem}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{1.4cm}L{1.3cm}YL{1.2cm}R{1.2cm}L{1.2cm}L{1.7cm}@{}}
+  \toprule
+  \textbf{Scanner} & \textbf{OWASP} & \textbf{Nome do alerta} & \textbf{Sev.} & \textbf{Brutos} & \textbf{Vered.} & \textbf{Ref.} \\
+  \midrule
+  ZAP & API8 & \texttt{Insufficient Site Isolation Against Spectre Vulnerability} & baixa & 2 & \textbf{VP} & \texttt{HEADERS} \\
+  ZAP & API8 & \texttt{X-Content-Type-Options Header Missing} & baixa & 2 & \textbf{VP} & \texttt{HEADERS} \\
+  ZAP & API8 & \texttt{ZAP is Out of Date} & baixa & 1 & FP & — \\
+  ZAP & API8 & \texttt{A Client Error response code was returned by the server} & info & 96 & FP & — \\
+  ZAP & API8 & \texttt{Non-Storable Content} & info & 8 & FP & — \\
+  ZAP & API8 & \texttt{Storable and Cacheable Content} & info & 1 & FP & — \\
+  \midrule
+  Nuclei & API8 & \texttt{HTTP Missing Security Headers} & info & 300 & \textbf{VP} & \texttt{HEADERS} \\
+  Nuclei & API9 & \texttt{OpenAPI - Detect} & info & 1 & FP & — \\
+  Nuclei & API8 & \texttt{ReDoc API Docs - Detect} & info & 1 & FP & — \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Qual ferramenta acerta mais e por que contar alertas crus engana?} A Figura~\ref{fig:achados} evidencia um empate exato em precisão (\textbf{33,3\%} cada: 2 VP / 4 FP no ZAP e 1 VP / 2 FP no Nuclei), ou seja, cerca de dois terços dos achados distintos em ambas as ferramentas são falsos positivos. O contraste entre ocorrências brutas e achados distintos ilustra na prática a \textbf{Lei de Goodhart}: no ZAP, 96 das 110 ocorrências brutas (87,3\%) eram apenas repetições do mesmo falso positivo de HTTP 4xx em rotas autenticadas; no Nuclei, 300 das 302 ocorrências brutas (99,3\%) eram repetições do mesmo alerta de cabeçalhos ausentes nas 30 rotas varridas. Contar alertas crus sugeriria uma vantagem ilusória de quase 3$\times$ para o Nuclei, quando ambos identificaram exatamente a mesma única falha real.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figuras/fig1_achados_vp_fp.png}
+  \caption{Achados distintos (VP vs.\ FP) por ferramenta e distribuição por categoria do OWASP API Security Top 10, em contraste com as falhas confirmadas pelo pentest manual.}
+  \label{fig:achados}
+\end{figure}
+
+\subsection{Precisão e cobertura no OWASP API Security Top 10}
+
+\textbf{Qual ferramenta cobre mais categorias do OWASP API Top 10?} Como mostra a Figura~\ref{fig:precisao}, ambas empataram em \textbf{1 de 10 categorias} — exclusivamente \textbf{API8 (\textit{Security Misconfiguration})}, pela ausência de cabeçalhos de segurança HTTP (\texttt{HEADERS}). Nenhuma ferramenta detectou \texttt{WEBHOOK-TEMPO} em \textbf{API2 (\textit{Broken Authentication})}, porque a comparação de segredo com operador \texttt{!=} em vez de \texttt{hmac.compare\_digest} é uma vulnerabilidade de código e canal lateral de tempo invisível a varreduras caixa-preta convencionais. As categorias de autorização e fluxo de negócio (\texttt{API1}, \texttt{API4}, \texttt{API5}, \texttt{API6}) estavam protegidas no alvo e, mesmo que falhassem, exigiriam autenticação multi-conta com semântica de domínio fora do alcance de varreduras guiadas apenas pelo \texttt{openapi.json}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figuras/fig2_precisao_cobertura.png}
+  \caption{Comparação de precisão e detecção (recall) sobre falhas confirmadas (esquerda) e mapa de cobertura nas 10 categorias do OWASP API Security Top 10 (direita).}
+  \label{fig:precisao}
+\end{figure}
+
+\subsection{Concordância entre ZAP e Nuclei (Jaccard e kappa de Cohen)}
+
+\textbf{As duas ferramentas concordam entre si?} Pela chave literal \texttt{(categoria\_owasp, nome)}, o índice de Jaccard é \textbf{0,000} e o kappa de Cohen é \textbf{-0,571} ($p_o = 2/11 = 0{,}1818$ abaixo do esperado ao acaso $p_e = 58/121 = 0{,}4793$, com $s_{11}=0$, $s_{10}=6$, $s_{01}=3$ e $s_{00}=2$ em $n=11$). Contudo, a Figura~\ref{fig:concordancia} expõe o ponto qualitativo central: \textbf{no nível das duas falhas confirmadas, a concordância foi de 100\%} (ambas detectaram \texttt{HEADERS} e ambas perderam \texttt{WEBHOOK-TEMPO}). A divergência nos índices decorre de taxonomia e granularidade distintas — o ZAP quebra cabeçalhos ausentes em dois alertas específicos enquanto o Nuclei agrupa tudo em um único template — somadas a falsos positivos completamente disjuntos (4xx/cache/versão no ZAP; OpenAPI/ReDoc no Nuclei). Comparar scanners sem triagem semântica contra uma referência subestima severamente a concordância real.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figuras/fig3_concordancia.png}
+  \caption{Contraste entre os índices de concordância calculados por rótulo literal (Jaccard e kappa) e a concordância no nível das falhas confirmadas (esquerda), junto à contingência do kappa (direita).}
+  \label{fig:concordancia}
+\end{figure}
+
+\subsection{Custo em tempo de varredura}
+
+\textbf{Qual é o custo operacional em tempo?} A Figura~\ref{fig:tempo} revela a diferença prática mais expressiva do experimento: o OWASP ZAP completou toda a varredura de API em \textbf{10,52~s}, enquanto o Nuclei levou \textbf{54~min~35~s (3.275,09~s)} — ou seja, \textbf{311,3$\times$ mais lento} para entregar exatamente o mesmo único acerto real. Mesmo recortado a três famílias de templates, o modelo do Nuclei executa centenas de probes HTTP sobre cada uma das 30 URLs com taxa estrangulada (\texttt{-c 10 -rate-limit 40}) para não derrubar o worker único do \texttt{uvicorn}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figuras/fig4_tempo_varredura.png}
+  \caption{Tempo total de varredura do OWASP ZAP e do Nuclei em escala linear (proporção real, esquerda) e escala logarítmica (leitura dos dois tempos, direita).}
+  \label{fig:tempo}
+\end{figure}
+
+\subsection{Teste de McNemar, tamanho do efeito e ressalva de poder}
+
+\textbf{O teste de McNemar indica diferença estatística?} Sobre as $n=2$ falhas confirmadas, a tabela pareada resulta em $a=1$ (\texttt{HEADERS}), $d=1$ (\texttt{WEBHOOK-TEMPO}) e \textbf{zero pares discordantes} ($b=0$ só ZAP, $c=0$ só Nuclei). O teste binomial exato bicaudal retorna \textbf{$p = 1{,}0000$}, não rejeitando $H_0$ a $\alpha = 0{,}05$. Como tamanho do efeito, a razão de chances ($b/c$) é \textbf{indefinida} ($0/0$), e a diferença entre proporções de detecção (assim como de precisão) é exatamente \textbf{0,0~p.p.}
+
+\textbf{Ressalva de poder estatístico:} conforme ilustrado no painel direito da Figura~\ref{fig:mcnemar}, com apenas $n=2$ falhas confirmadas o teste de McNemar tem \textbf{poder estatístico matematicamente nulo} a $\alpha = 0{,}05$. Mesmo no cenário mais extremo imaginável — um scanner capturando ambas as falhas e o outro nenhuma ($b=2, c=0$) — o menor p-valor bicaudal possível seria $2 \times 0{,}5^2 = \mathbf{0{,}5000} > 0{,}05$. Para que a rejeição de $H_0$ a 5\% se torne ao menos alcançável sob unanimidade nos pares discordantes, são necessários \textbf{$b + c \ge 6$} ($2 \times 0{,}5^6 = 0{,}0313 < 0{,}05$). Assim, \textbf{$p = 1{,}0000$ não prova equivalência entre as ferramentas}; a conclusão apoia-se na análise descritiva, no efeito nulo observado em detecção/precisão/cobertura e na vantagem inequívoca de 311,3$\times$ em tempo a favor do ZAP.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figuras/fig5_mcnemar_poder.png}
+  \caption{Matriz pareada do teste de McNemar sobre as $n=2$ falhas confirmadas (esquerda) e menor p-valor bicaudal possível em função do número de pares discordantes $b+c$ (direita).}
+  \label{fig:mcnemar}
+\end{figure}
+
+% ============================================================================
+\section{Ameaças à Validade e Mitigações}
+
+A Tabela~\ref{tab:ameacas} consolida as quatro ameaças clássicas à validade previstas na proposta — conclusão, interna, construto e externa — além do conflito de interesse, detalhando o risco e a mitigação efetivamente aplicada.
+
+\begin{table}[H]
+\centering
+\caption{Ameaças à validade identificadas e mitigações adotadas no experimento.}
+\label{tab:ameacas}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.7cm}XX@{}}
+  \toprule
+  \textbf{Ameaça} & \textbf{Risco} & \textbf{Mitigação adotada} \\
+  \midrule
+  \textbf{Conclusão} & Poucas falhas confirmadas ($n=2$) derrubam o poder do McNemar; não rejeitar $H_0$ pode refletir falta de poder, não equivalência real. & Relato explícito do tamanho do efeito (0,0~p.p. e OR indefinida), demonstração do piso $p \ge 0{,}50$ e apoio da conclusão na descritiva e no tempo de execução. \\
+  \textbf{Interna} & Versões, templates, parâmetros e o rate limit do alvo alteram achados e tempos das varreduras. & Imagens Docker pinadas (\texttt{zaproxy:2.16.1}, \texttt{nuclei:v3.11.1}), volume fixo de templates, mesma superfície OpenAPI, rate limit desligado só nos scanners e tudo documentado. \\
+  \textbf{Construto} & Contar achados crus não mede segurança (Lei de Goodhart / falácia de McNamara). & Colapso de duplicados por \texttt{(categoria, nome)}, precisão frente à referência manual, triagem revisável em \texttt{triagem.csv} e análise em dois níveis (rótulos vs.\ falhas reais). \\
+  \textbf{Externa} & Um único backend FastAPI relativamente bem protegido não representa todas as APIs nem outras stacks. & Declaração explícita de limite: o resultado serve de indício empírico para APIs REST/FastAPI similares sob essa configuração, não de prova universal. \\
+  \textbf{Conflito de interesse} & Um integrante do grupo é dono do VocabKids, podendo enviesar o julgamento sobre o app. & Separação objeto vs.\ alvo (medimos os scanners, não a nota do app) e registro reproduzível de evidências HTTP e de código em \texttt{referencia\_manual.json}. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Impacto Prático e Revisão das 7 Categorias da Pesquisa}
+
+\subsection{Recomendações práticas para quem mantém a API}
+
+Assumindo o ponto de vista do desenvolvedor que mantém uma API FastAPI em produção:
+\begin{enumerate}
+  \item \textbf{Adoção em CI/CD:} o \textbf{OWASP ZAP} em modo \texttt{zap-api-scan.py} com OpenAPI (\textbf{10,52~s}) é viável em todo \textit{pull request} como guarda contínua de regressão de configuração; o \textbf{Nuclei} nesse perfil (\textbf{54~min~35~s}) só se justifica em rotinas noturnas ou semanais fora do caminho crítico.
+  \item \textbf{Baseline de triagem obrigatório:} com precisão de \textbf{33,3\%} em ambos os scanners, dois terços dos alertas distintos são ruído (respostas 4xx, cache, docs OpenAPI ou versão da imagem). Ligar alertas sem filtro gera fadiga rapidamente.
+  \item \textbf{Combinação com testes orientados ao domínio e revisão de código:} scanners caixa-preta não enxergaram \texttt{WEBHOOK-TEMPO} (API2) nem conseguem certificar controles críticos de isolamento entre contas de responsáveis e perfis de crianças (\texttt{BOLA}, \texttt{BFLA}, gate de assinatura — essenciais sob LGPD e ECA Digital). Esses riscos exigem testes automatizados autenticados e revisão de código.
+  \item \textbf{Correções imediatas no VocabKids:} adicionar middleware de cabeçalhos de segurança (\path{X-Content-Type-Options}: \texttt{nosniff}, \path{Strict-Transport-Security}, \path{X-Frame-Options} e \path{Content-Security-Policy}) e substituir \texttt{recebido != esperado} por \path{hmac.compare_digest} em \path{app/assinatura/routes.py}.
+\end{enumerate}
+
+\subsection{As 7 categorias da pesquisa (revisadas pós-coleta)}
+
+A Tabela~\ref{tab:sete} apresenta a classificação revisada do estudo nas sete categorias da pesquisa após a execução completa da coleta e da análise.
+
+\begin{table}[H]
+\centering
+\caption{Classificação revisada do estudo nas sete categorias da pesquisa.}
+\label{tab:sete}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.4cm}X@{}}
+  \toprule
+  \textbf{Categoria} & \textbf{Classificação} & \textbf{Justificativa revisada} \\
+  \midrule
+  Natureza & Aplicada & Orienta a escolha prática de scanner de API e sua combinação com revisão manual em um app real. \\
+  Objetivos & Descritiva e comparativa & Descreve os achados e a triagem de cada scanner e compara ZAP e Nuclei sobre o mesmo alvo. \\
+  Abordagem & Quantitativa com apoio qualitativo & Mede precisão, cobertura, concordância e tempo; apoia-se em triagem manual e inspeção de evidências. \\
+  Procedimentos & Experimental / quase-experimental & O grupo controla tratamento e ambiente, mas o conjunto de falhas reais do alvo não é sorteado — é o existente na v1.0.3+16. \\
+  Tempo & Transversal & Uma rodada controlada sobre uma versão fixa do backend. \\
+  Controle & Controlado & Cópia local isolada (\texttt{vocabkids\_pentest}), sem rede externa, imagens Docker e templates pinados. \\
+  Nível de evidência & Moderado & Um único alvo e poucas falhas confirmadas ($n=2$) limitam a generalização e o poder do teste pareado. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Conclusão}
+
+Respondendo à pergunta principal do estudo: ao varrer o backend real do VocabKids (\texttt{1.0.3+16}), \textbf{OWASP ZAP e Nuclei divergem completamente nos rótulos de alerta} (Jaccard \textbf{0,000}, kappa \textbf{-0,571}), mas \textbf{convergem no resultado prático sobre as falhas reais}. Ambos detectaram a mesma única vulnerabilidade de configuração (\texttt{HEADERS}, API8), ambos deixaram escapar a falha de comparação não constante no webhook (\texttt{WEBHOOK-TEMPO}, API2) e ambos atingiram exatamente \textbf{33,3\% de precisão} e cobertura de \textbf{1/10} no OWASP API Security Top 10. O teste pareado de McNemar não aponta diferença ($b=0, c=0, p=1{,}0000$), mas com $n=2$ seu poder é nulo ($p \ge 0{,}50$), impedindo afirmar equivalência estatística.
+
+O fator decisivo foi o \textbf{custo em tempo}: o OWASP ZAP concluiu em \textbf{10,52~s}, contra \textbf{54~min~35~s} do Nuclei (\textbf{311,3$\times$} mais rápido). Para o desenvolvedor que mantém APIs FastAPI, o ZAP destaca-se como melhor opção para checagem rápida e recorrente em CI/CD, desde que acompanhado de triagem para conter falsos positivos e complementado por testes manuais/autenticados e revisão de código. Como trabalho futuro, ampliar o experimento para uma suíte de múltiplos alvos (incluindo APIs intencionalmente vulneráveis com ao menos 6 pares discordantes) e incluir uma terceira ferramenta ou varredura autenticada permitiria atingir poder estatístico útil no teste de McNemar e expandir a validade externa.
+
+% ============================================================================
+{\footnotesize
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{basili1994gqm}
+BASILI, V. R.; CALDIERA, G.; ROMBACH, H. D.
+\textit{The Goal Question Metric Approach}.
+In: Encyclopedia of Software Engineering, Wiley, 1994.
+
+\bibitem{cohen1960}
+COHEN, J.
+A coefficient of agreement for nominal scales.
+\textit{Educational and Psychological Measurement}, v.~20, n.~1, p.~37--46, 1960.
+
+\bibitem{goodhart1975}
+GOODHART, C. A. E.
+Problems of monetary management: the UK experience.
+\textit{Papers in Monetary Economics}, Reserve Bank of Australia, 1975.
+
+\bibitem{iso25010}
+ISO/IEC.
+\textit{ISO/IEC 25010: Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model}.
+Genebra: International Organization for Standardization, 2023.
+
+\bibitem{lgpd2018}
+BRASIL.
+\textit{Lei nº 13.709, de 14 de agosto de 2018 — Lei Geral de Proteção de Dados Pessoais (LGPD)}.
+Diário Oficial da União, Brasília, 2018.
+
+\bibitem{mcnemar1947}
+MCNEMAR, Q.
+Note on the sampling error of the difference between correlated proportions or percentages.
+\textit{Psychometrika}, v.~12, n.~2, p.~153--157, 1947.
+
+\bibitem{owasp2023api}
+OWASP FOUNDATION.
+\textit{OWASP API Security Top 10 — 2023}.
+Disponível em: \url{https://owasp.org/API-Security/}. Acesso em: dez. 2026.
+
+\bibitem{zap2026}
+OWASP ZAP PROJECT.
+\textit{ZAP — Zed Attack Proxy (Documentation and Statistics)}.
+Disponível em: \url{https://www.zaproxy.org/}. Acesso em: dez. 2026.
+
+\bibitem{nuclei2026}
+PROJECTDISCOVERY.
+\textit{Nuclei — Fast and customizable vulnerability scanner based on YAML templates}.
+Disponível em: \url{https://github.com/projectdiscovery/nuclei}. Acesso em: dez. 2026.
+
+\bibitem{zuse2013}
+ZUSE, H.
+\textit{A Framework of Software Measurement}.
+Berlim: Walter de Gruyter, 2013.
+
+\end{thebibliography}
+}
+
+\end{document}
