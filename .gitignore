@@ -10,6 +10,7 @@ runs.csv
 releases_corretivas.csv
 releases_detalhe.jsonl
 lab04/dashboard/index.html
+lab05/dashboard/index.html
 
 # Temporários da compilação do LaTeX
 *.aux

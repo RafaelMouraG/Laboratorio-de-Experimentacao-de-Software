@@ -5,12 +5,14 @@ on:
     paths:
       - "lab03/**"
       - "lab04/**"
+      - "lab05/**"
       - "requirements.txt"
       - ".github/workflows/testes.yml"
   pull_request:
     paths:
       - "lab03/**"
       - "lab04/**"
+      - "lab05/**"
       - "requirements.txt"
       - ".github/workflows/testes.yml"
 
@@ -38,3 +40,9 @@ jobs:
 
       - name: Comando único do lab04
         run: python -m lab04
+
+      - name: Testes do lab05
+        run: pytest lab05/tests
+
+      - name: Comando único do lab05
+        run: python -m lab05
